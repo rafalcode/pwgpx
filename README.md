@@ -28,3 +28,28 @@ Both axes are distance along the route, and dark means the two points are close 
 - dark lines parallel to the diagonal: the same stretch covered again in the same direction (laps)
 - dark lines perpendicular to the diagonal: the same stretch covered in the opposite direction (out and back)
 - dark top-left and bottom-right corners: the route finishes where it started
+
+# gpchar.cpp
+Says what sort of route a track is: laps (how many, how long), down-and-back (where it turns), single loop,
+one-way, or a mixture. Takes several files at once.
+
+    make gpchar
+    ./gpchar *.gpx
+
+A stretch counts as covered again if the route comes back within 25 m of it. Change that with e.g. `-t 40`.
+
+# gpcmp.cpp
+Do two tracks cross, and where are they closest? Lists shared stretches, simple crossings and close passes.
+
+    make gpcmp
+    ./gpcmp a.gpx b.gpx
+
+Distances and stretches are measured along the first file, so swapping the files gives slightly different numbers.
+It compares places only, not times. `-t` works here too.
+
+# cmpmap.R
+Map of the two tracks and where they meet (needs gpcmp built):
+
+    Rscript cmpmap.R a.gpx b.gpx
+
+`make test` checks gpchar and gpcmp on made-up tracks with known answers (needs python3).
