@@ -114,10 +114,10 @@ int main(int argc, char** argv)
 
     // Output each track point
     // Uses the print method in the class.
-    printf("Points from gpx file:\n"); 
-    for (const TrackPoint& point : tps.tpvec) {
-        point.print();
-    }
+    // printf("Points from gpx file:\n"); 
+    // for (const TrackPoint& point : tps.tpvec) {
+    //     point.print();
+    // }
 
     size_t sz= tps.tpvec.size();
     size_t sz2=((sz-1)*sz)/2; // total number of pairwise (p-w-) comparisons.
